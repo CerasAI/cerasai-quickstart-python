@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import pathlib
 import urllib.request
@@ -11,9 +12,13 @@ END_MARKER = "<!-- CERASAI_MODELS_END -->"
 
 
 def format_usd(value: object) -> str:
+    if value is None or isinstance(value, bool) or value == "":
+        return "—"
     try:
         num = float(value)  # type: ignore[arg-type]
     except (TypeError, ValueError):
+        return "—"
+    if not math.isfinite(num):
         return "—"
     formatted = f"{num:,.4f}".rstrip("0")
     whole, _, frac = formatted.partition(".")
